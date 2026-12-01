@@ -1,4 +1,4 @@
-package com.yassine.nearbyparkings.dto;
+package com.yassine.nearbyparkings.api.dto;
 
 import java.time.Instant;
 
