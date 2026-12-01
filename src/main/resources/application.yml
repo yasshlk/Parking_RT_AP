@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: nearby-parkings
+  profiles:
+    default: dev
+
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
+
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
