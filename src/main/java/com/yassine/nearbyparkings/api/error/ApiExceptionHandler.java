@@ -1,6 +1,6 @@
 package com.yassine.nearbyparkings.api.error;
 
-import java.net.http.HttpHeaders;
+import org.springframework.http.HttpHeaders;
 import java.time.Instant;
 import java.util.List;
 
@@ -53,6 +53,7 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
      * Paramètres de la requête hors contraintes de validation (latitude, longitude, radius, limit, city) : 400.
      * Le champ {@code violations} liste chaque paramètre en erreur, au format {@code "nomDuParamètre: message"}.
      */
+    @Override
     protected ResponseEntity<Object> handleHandlerMethodValidationException(HandlerMethodValidationException e,
             HttpHeaders headers, HttpStatusCode status, WebRequest request) {
         List<String> violations = e.getParameterValidationResults().stream()
@@ -67,6 +68,7 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
      * Point de passage commun des autres erreurs gérées par la classe parente (paramètre manquant, mauvais type...).
      * Remplace le corps {@link ProblemDetail} par défaut de Spring par notre {@link ApiErrorResponse}.
      */
+    @Override
     protected ResponseEntity<Object> handleExceptionInternal(Exception e, Object body, HttpHeaders headers,
             HttpStatusCode status, WebRequest request) {
         String message = body instanceof ProblemDetail problem && problem.getDetail() != null

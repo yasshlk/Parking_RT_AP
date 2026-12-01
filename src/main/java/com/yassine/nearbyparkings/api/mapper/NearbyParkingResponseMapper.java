@@ -10,6 +10,8 @@ import com.yassine.nearbyparkings.domain.model.NearByParking;
 
 @Mapper(componentModel = "spring")
 public interface NearbyParkingResponseMapper {
+
+
     
     @Mapping(target = "id", source = "parking.id")
     @Mapping(target = "name", source = "parking.name")
@@ -18,7 +20,7 @@ public interface NearbyParkingResponseMapper {
     @Mapping(target = "longitude", source = "parking.location.longitude")
     @Mapping(target = "freeSpaces", source = "parking.freeSpaces")
     @Mapping(target = "capacity", source = "parking.capacity")
-    @Mapping(target = "distanceMeters", source = "distanceMeters")
+    @Mapping(target = "distanceMeters", source = "distance")
     @Mapping(target = "updatedAt", source = "parking.updatedAt")
     NearbyParkingResponse toResponse(NearByParking nearbyParking);
 

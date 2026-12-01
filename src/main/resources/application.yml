@@ -8,6 +8,16 @@ spring:
     caffeine:
       # The source refreshes every few minutes: a short TTL keeps data fresh and protects it from load.
       spec: maximumSize=100,expireAfterWrite=60s,recordStats
+  http:
+    client:
+      connect-timeout: 3s
+      read-timeout: 5s
+
+parking:
+  sources:
+    poitiers:
+      url: https://data.grandpoitiers.fr/data-fair/api/v1/datasets/mobilites-stationnement-des-parkings-en-temps-reel/lines
+      max-results: 1000
 
 management:
   endpoints:

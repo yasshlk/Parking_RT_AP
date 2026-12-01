@@ -1,7 +1,6 @@
 package com.yassine.nearbyparkings.domain.model;
 
 import java.time.Instant;
-
 import lombok.Builder;
 import lombok.Value;
 
@@ -18,10 +17,10 @@ public class Parking {
     /** Ville. */
     String city;
 
-    /** Position (absente si la source ne la fournit pas). */
+    /** Position  */
     Location location;
 
-    /** Places libres (null = inconnu, différent de 0 = complet). */
+    /** Places libres  */
     Integer freeSpaces;
 
     /** Capacité. */

@@ -31,3 +31,5 @@ public class DistanceCalculator {
         // Angle au centre de la Terre entre les deux points, multiplié par le rayon pour obtenir une longueur d'arc.
         return 2 * EARTH_RADIUS_METERS * Math.asin(Math.sqrt(a));
     }
+    
+}
