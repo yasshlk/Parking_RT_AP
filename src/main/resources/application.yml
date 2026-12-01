@@ -6,18 +6,63 @@ spring:
   cache:
     cache-names: parkings
     caffeine:
-      # The source refreshes every few minutes: a short TTL keeps data fresh and protects it from load.
+      # La source change toutes les quelques minutes. Un TTL court garde les données fraîches et la protège de la charge.
       spec: maximumSize=100,expireAfterWrite=60s,recordStats
   http:
     client:
       connect-timeout: 3s
       read-timeout: 5s
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+
+server:
+  port: 8080
+  shutdown: graceful
+  error:
+    include-message: never
+    include-stacktrace: never
+    include-binding-errors: never
+
+springdoc:
+  api-docs:
+    enabled: ${SWAGGER_ENABLED:true}
+  swagger-ui:
+    enabled: ${SWAGGER_ENABLED:true}
 
 parking:
   sources:
     poitiers:
-      url: https://data.grandpoitiers.fr/data-fair/api/v1/datasets/mobilites-stationnement-des-parkings-en-temps-reel/lines
+      url: ${POITIERS_URL:https://data.grandpoitiers.fr/data-fair/api/v1/datasets/mobilites-stationnement-des-parkings-en-temps-reel/lines}
       max-results: 1000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when-authorized
+      probes:
+        enabled: true
+
+info:
+  app:
+    name: "@project.name@"
+    description: "API REST des parkings à proximité avec places libres en temps réel"
+    version: "@project.version@"
+  sources:
+    poitiers: "Open data de Poitiers"
+
+logging:
+  level:
+    com.yassine.nearbyparkings: INFO
+
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
 
 management:
   endpoints:
@@ -27,34 +72,15 @@ management:
   endpoint:
     health:
       show-details: always
-      probes:
-        enabled: true
   info:
     java:
       enabled: true
     os:
       enabled: true
-    env:
-      enabled: true      
 
 logging:
   level:
     com.yassine.nearbyparkings: DEBUG
-
-
-info:
-  app:
-    name: "@project.name@"
-    description: "API REST des parkings à proximité avec places libres en temps réel"
-    version: "@project.version@"
-  sources:
-    poitiers: "Open data de Poitiers "
-
----
-spring:
-  config:
-    activate:
-      on-profile: dev
 
 ---
 spring:
